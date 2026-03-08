@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar Rush Cafe | Premium Coffee Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #C68B59; border-radius: 10px; }
+        .glass-nav { background: rgba(253, 251, 247, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(44, 24, 16, 0.05); }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(15%) sepia(35%) saturate(800%) hue-rotate(330deg) brightness(95%) contrast(90%);
+        }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-[#2C1810] selection:bg-[#C68B59] selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav py-4 px-6 md:px-12 flex justify-between items-center overflow-hidden">
+        <div class="flex items-center gap-10">
+            <a href="#" class="text-xl font-semibold tracking-tighter uppercase logo-text">
+                SUGAR RUSH CAFE
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-medium opacity-80 nav-links">
+                <a href="#home" class="hover:text-[#C68B59] transition-colors">Home</a>
+                <a href="#menu" class="hover:text-[#C68B59] transition-colors">Menu</a>
+                <a href="#process" class="hover:text-[#C68B59] transition-colors">Process</a>
+                <a href="#reservation" class="hover:text-[#C68B59] transition-colors">Book a Table</a>
+                <a href="#rewards" class="hover:text-[#C68B59] transition-colors">Rewards</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="hidden md:block px-6 py-2.5 bg-[#2C1810] text-white text-sm font-medium rounded-full hover:bg-[#C68B59] transition-all duration-300">
+                Order Now
+            </button>
+            <button class="md:hidden text-2xl">
+                <iconify-icon icon="solar:hamburger-menu-linear" stroke-width="1.5"></iconify-icon>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen pt-32 pb-20 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-12 overflow-hidden">
+        <div class="absolute top-20 right-[-10%] opacity-10 pointer-events-none">
+            <iconify-icon icon="solar:tea-cup-linear" class="text-[40rem] rotate-12" stroke-width="1.5"></iconify-icon>
+        </div>
+        
+        <div class="w-full md:w-1/2 z-10 hero-content">
+            <span class="inline-block py-1 px-3 rounded-full bg-[#C68B59]/10 text-[#C68B59] text-xs font-semibold mb-6 uppercase tracking-widest">Premium Coffee Roasters</span>
+            <h1 class="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1] mb-8">
+                Every Cup Starts With a <span class="text-[#C68B59] italic">Sugar Rush.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-[#2C1810]/70 mb-10 max-w-lg leading-relaxed">
+                Fresh roasted beans, handcrafted drinks, and a cozy cafe experience that keeps you coming back for the perfect morning ritual.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <button class="px-8 py-4 bg-[#C68B59] text-white rounded-full font-medium flex items-center gap-2 hover:shadow-xl hover:shadow-[#C68B59]/20 transition-all">
+                    View Menu
+                    <iconify-icon icon="solar:arrow-right-linear" stroke-width="1.5"></iconify-icon>
+                </button>
+                <button class="px-8 py-4 border border-[#2C1810]/10 rounded-full font-medium flex items-center gap-2 hover:bg-white transition-all">
+                    <iconify-icon icon="solar:play-circle-linear" stroke-width="1.5" class="text-xl"></iconify-icon>
+                    Watch Story
+                </button>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 relative hero-image-container flex justify-center">
+            <div class="relative w-[85%] aspect-square rounded-[3rem] bg-[#E5D3B3] overflow-hidden shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1000" alt="Coffee Pour" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#2C1810]/40 to-transparent"></div>
+            </div>
+            <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4 z-20 floating-card">
+                <div class="w-12 h-12 rounded-full bg-[#C68B59] flex items-center justify-center text-white">
+                    <iconify-icon icon="solar:star-linear" stroke-width="1.5"></iconify-icon>
+                </div>
+                <div>
+                    <p class="text-sm font-semibold">4.9/5 Rating</p>
+                    <p class="text-xs opacity-60">From 2k+ coffee lovers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Drinks -->
+    <section id="menu" class="py-24 px-6 md:px-12">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div class="max-w-xl">
+                <h2 class="text-4xl font-semibold tracking-tight mb-4">Our Most Loved Creations</h2>
+                <p class="text-[#2C1810]/60 text-sm">Explore our signature drinks crafted with passion and our secret house syrups.</p>
+            </div>
+            <button class="text-[#C68B59] font-semibold flex items-center gap-2 group text-sm">
+                View All Menu <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-2 transition-transform" stroke-width="1.5"></iconify-icon>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="drink-card group">
+                <div class="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden mb-6">
+                    <img src="https://images.unsplash.com/photo-1572286258217-40142c1c6a70?auto=format&fit=crop&q=80&w=800" alt="Hazelnut Latte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute top-6 right-6 px-4 py-2 bg-white/90 backdrop-blur rounded-full text-sm font-semibold">$5.50</div>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Iced Hazelnut Latte</h3>
+                <p class="text-sm text-[#2C1810]/60 leading-relaxed">Smooth espresso mixed with creamy hazelnut and organic milk.</p>
+            </div>
+            <div class="drink-card group">
+                <div class="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden mb-6">
+                    <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&q=80&w=800" alt="Caramel Sugar Rush" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute top-6 right-6 px-4 py-2 bg-white/90 backdrop-blur rounded-full text-sm font-semibold">$6.25</div>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Caramel Sugar Rush</h3>
+                <p class="text-sm text-[#2C1810]/60 leading-relaxed">Our signature drink with double caramel drizzle and gold flakes.</p>
+            </div>
+            <div class="drink-card group">
+                <div class="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden mb-6">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=80&w=800" alt="Cold Brew" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute top-6 right-6 px-4 py-2 bg-white/90 backdrop-blur rounded-full text-sm font-semibold">$4.95</div>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Nitrogen Cold Brew</h3>
+                <p class="text-sm text-[#2C1810]/60 leading-relaxed">12-hour steeped beans infused with nitrogen for a silky finish.</p>
+            </div>
+            <div class="drink-card group">
+                <div class="relative aspect-[3/4] rounded-[2.5rem] overflow-hidden mb-6">
+                    <img src="https://images.unsplash.com/photo-1534706936160-d5ee67737249?auto=format&fit=crop&q=80&w=800" alt="Mocha Fusion" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute top-6 right-6 px-4 py-2 bg-white/90 backdrop-blur rounded-full text-sm font-semibold">$5.75</div>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Mocha Fusion</h3>
+                <p class="text-sm text-[#2C1810]/60 leading-relaxed">Dark Belgian chocolate blended with our intense espresso shots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION 1: The Craft -->
+    <section id="process" class="py-24 px-6 md:px-12 bg-[#F7F3EE]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <span class="text-[#C68B59] text-xs font-semibold uppercase tracking-widest mb-4 inline-block">Seed to Sip</span>
+                <h2 class="text-4xl md:text-5xl font-semibold tracking-tight">How we perfect your brew</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-[#2C1810]/5 -z-0"></div>
+                
+                <div class="relative z-10 text-center space-y-6">
+                    <div class="w-20 h-20 bg-white rounded-3xl shadow-sm flex items-center justify-center mx-auto border border-[#2C1810]/5">
+                        <iconify-icon icon="solar:leaf-linear" class="text-3xl text-[#C68B59]" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold">Ethical Sourcing</h3>
+                    <p class="text-sm text-[#2C1810]/60 leading-relaxed px-4">We partner directly with farmers in Ethiopia and Colombia, ensuring fair pay and sustainable practices.</p>
+                </div>
+
+                <div class="relative z-10 text-center space-y-6">
+                    <div class="w-20 h-20 bg-white rounded-3xl shadow-sm flex items-center justify-center mx-auto border border-[#2C1810]/5">
+                        <iconify-icon icon="solar:fire-linear" class="text-3xl text-[#C68B59]" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold">Precision Roasting</h3>
+                    <p class="text-sm text-[#2C1810]/60 leading-relaxed px-4">Roasted in small batches daily to capture the unique flavor profiles of every single origin bean.</p>
+                </div>
+
+                <div class="relative z-10 text-center space-y-6">
+                    <div class="w-20 h-20 bg-white rounded-3xl shadow-sm flex items-center justify-center mx-auto border border-[#2C1810]/5">
+                        <iconify-icon icon="solar:cup-hot-linear" class="text-3xl text-[#C68B59]" stroke-width="1.5"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold">The Pour</h3>
+                    <p class="text-sm text-[#2C1810]/60 leading-relaxed px-4">Calibrated temperature and exact ratios delivered by our master baristas for a consistent experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION 2: Amenities -->
+    <section class="py-24 px-6 md:px-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-20">
+            <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                    <div class="aspect-square rounded-[2.5rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover" alt="Interior">
+                    </div>
+                    <div class="aspect-[4/3] rounded-[2.5rem] bg-[#C68B59] flex items-center justify-center p-8 text-white">
+                        <div class="text-center">
+                            <iconify-icon icon="solar:wi-fi-linear" class="text-4xl mb-2" stroke-width="1.5"></iconify-icon>
+                            <p class="text-xs font-semibold uppercase tracking-widest">Ultra-Fast Fiber</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-12">
+                    <div class="aspect-[4/3] rounded-[2.5rem] bg-[#2C1810] flex items-center justify-center p-8 text-white">
+                        <div class="text-center">
+                            <iconify-icon icon="solar:cat-linear" class="text-4xl mb-2" stroke-width="1.5"></iconify-icon>
+                            <p class="text-xs font-semibold uppercase tracking-widest">Pet Friendly</p>
+                        </div>
+                    </div>
+                    <div class="aspect-square rounded-[2.5rem] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover" alt="Working">
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2">
+                <span class="text-[#C68B59] text-xs font-semibold uppercase tracking-widest mb-4 inline-block">The Experience</span>
+                <h2 class="text-4xl font-semibold tracking-tight mb-8 leading-tight">Beyond the Cup: <br>A Space for Everyone</h2>
+                <p class="text-lg text-[#2C1810]/70 mb-10 leading-relaxed">
+                    Whether you're looking for a quiet corner to finish your novel, a professional space for morning meetings, or a sun-drenched patio to enjoy with your furry friend, we've designed Sugar Rush to be your third home.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-4 text-sm font-medium">
+                        <div class="w-6 h-6 rounded-full bg-[#C68B59]/10 flex items-center justify-center text-[#C68B59]">
+                            <iconify-icon icon="solar:check-read-linear" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        Quiet Focus Zones with acoustic panels
+                    </li>
+                    <li class="flex items-center gap-4 text-sm font-medium">
+                        <div class="w-6 h-6 rounded-full bg-[#C68B59]/10 flex items-center justify-center text-[#C68B59]">
+                            <iconify-icon icon="solar:check-read-linear" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        Universal Charging Stations at every table
+                    </li>
+                    <li class="flex items-center gap-4 text-sm font-medium">
+                        <div class="w-6 h-6 rounded-full bg-[#C68B59]/10 flex items-center justify-center text-[#C68B59]">
+                            <iconify-icon icon="solar:check-read-linear" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        Curated Vinyl Playlist for the perfect vibe
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION 3: Rewards -->
+    <section id="rewards" class="py-24 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto bg-[#2C1810] rounded-[4rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-12 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#C68B59]/10 to-transparent pointer-events-none"></div>
+            
+            <div class="w-full md:w-3/5 z-10">
+                <span class="text-[#C68B59] text-xs font-semibold uppercase tracking-widest mb-6 inline-block">Loyalty Program</span>
+                <h2 class="text-4xl md:text-5xl font-semibold tracking-tight mb-8 leading-tight">Get Rewarded for <br>Every Sugar Rush</h2>
+                <p class="text-white/70 text-lg mb-12 max-w-lg leading-relaxed">
+                    Join our Gold Member club and start earning "Rush Points" on every purchase. From free birthday drinks to early access to seasonal blends.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
+                    <div class="flex items-start gap-4">
+                        <div class="text-2xl text-[#C68B59] mt-1">
+                            <iconify-icon icon="solar:bag-heart-linear" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Buy 9, Get 1 Free</h4>
+                            <p class="text-xs text-white/50">Your 10th drink is always on us, any size, any blend.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-2xl text-[#C68B59] mt-1">
+                            <iconify-icon icon="solar:gift-linear" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Birthday Perks</h4>
+                            <p class="text-xs text-white/50">Celebrate your special day with a complimentary treat.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="px-10 py-5 bg-[#C68B59] text-white rounded-2xl font-semibold flex items-center justify-center gap-3 hover:bg-white hover:text-[#2C1810] transition-all duration-300">
+                    Download the App
+                    <iconify-icon icon="solar:smartphone-2-linear" class="text-xl" stroke-width="1.5"></iconify-icon>
+                </button>
+            </div>
+
+            <div class="w-full md:w-2/5 flex justify-center z-10">
+                <div class="relative w-full max-w-[300px]">
+                    <div class="absolute -inset-4 bg-[#C68B59]/20 blur-3xl rounded-full"></div>
+                    <div class="relative bg-white/5 border border-white/10 backdrop-blur-md rounded-[3rem] p-6 shadow-2xl">
+                        <div class="flex justify-between items-center mb-10">
+                            <span class="text-xs font-medium tracking-widest">GOLD MEMBER</span>
+                            <iconify-icon icon="solar:bolt-circle-linear" class="text-2xl text-[#C68B59]" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="text-center">
+                                <p class="text-xs text-white/40 mb-1">CURRENT POINTS</p>
+                                <p class="text-5xl font-semibold tracking-tighter">2,450</p>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-2xl">
+                                <div class="flex justify-between text-xs mb-2">
+                                    <span>Next Reward</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-[#C68B59] w-[85%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-24 px-6 md:px-12">
+        <div class="flex flex-col md:flex-row items-stretch gap-8 max-w-7xl mx-auto bg-white rounded-[4rem] overflow-hidden border border-[#2C1810]/5 shadow-sm reservation-container">
+            <div class="w-full md:w-5/12 min-h-[400px] relative reservation-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1200" alt="Cafe Interior" class="w-full h-full object-cover absolute inset-0">
+                <div class="absolute inset-0 bg-[#2C1810]/20 backdrop-grayscale-[0.2]"></div>
+                <div class="absolute bottom-12 left-12 right-12 text-white">
+                    <h3 class="text-2xl font-semibold tracking-tight mb-2">Premium Ambiance</h3>
+                    <p class="text-sm opacity-80 leading-relaxed">Find your favorite corner in our meticulously designed space.</p>
+                </div>
+            </div>
+
+            <div class="w-full md:w-7/12 p-8 md:p-16 flex flex-col justify-center">
+                <div class="mb-10 reservation-header">
+                    <h2 class="text-4xl font-semibold tracking-tight mb-4">Reserve Your Table</h2>
+                    <p class="text-[#2C1810]/60 max-w-md text-sm">Plan your perfect coffee moment. Book a table at Sugar Rush Cafe in just a few seconds.</p>
+                </div>
+
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="reservation-field">
+                        <label class="block text-xs font-semibold uppercase tracking-widest mb-2 opacity-50">Full Name</label>
+                        <input type="text" placeholder="Enter your full name" class="w-full px-6 py-4 rounded-2xl bg-[#FDFBF7] border border-[#2C1810]/5 focus:border-[#C68B59] focus:bg-white outline-none transition-all text-sm">
+                    </div>
+                    <div class="reservation-field">
+                        <label class="block text-xs font-semibold uppercase tracking-widest mb-2 opacity-50">Email Address</label>
+                        <input type="email" placeholder="example@email.com" class="w-full px-6 py-4 rounded-2xl bg-[#FDFBF7] border border-[#2C1810]/5 focus:border-[#C68B59] focus:bg-white outline-none transition-all text-sm">
+                    </div>
+                    <div class="reservation-field">
+                        <label class="block text-xs font-semibold uppercase tracking-widest mb-2 opacity-50">Phone Number</label>
+                        <input type="tel" placeholder="+880 1XXXXXXXXX" class="w-full px-6 py-4 rounded-2xl bg-[#FDFBF7] border border-[#2C1810]/5 focus:border-[#C68B59] focus:bg-white outline-none transition-all text-sm">
+                    </div>
+                    <div class="reservation-field">
+                        <label class="block text-xs font-semibold uppercase tracking-widest mb-2 opacity-50">Number of Guests</label>
+                        <select class="w-full px-6 py-4 rounded-2xl bg-[#FDFBF7] border border-[#2C1810]/5 focus:border-[#C68B59] focus:bg-white outline-none transition-all text-sm appearance-none">
+                            <option>1 Person</option>
+                            <option>2 People</option>
+                            <option>3 People</option>
+                            <option>4 People</option>
+                            <option>5+ People</option>
+                        </select>
+                    </div>
+                    <div class="reservation-field">
+                        <label class="block text-xs font-semibold uppercase tracking-widest mb-2 opacity-50">Reservation Date</label>
+                        <input type="date" class="w-full px-6 py-4 rounded-2xl bg-[#FDFBF7] border border-[#2C1810]/5 focus:border-[#C68B59] focus:bg-white outline-none transition-all text-sm">
+                    </div>
+                    <div class="reservation-field">
+                        <label class="block text-xs font-semibold uppercase tracking-widest mb-2 opacity-50">Reservation Time</label>
+                        <select class="w-full px-6 py-4 rounded-2xl bg-[#FDFBF7] border border-[#2C1810]/5 focus:border-[#C68B59] focus:bg-white outline-none transition-all text-sm appearance-none">
+                            <option>8:00 AM</option>
+                            <option>9:00 AM</option>
+                            <option>10:00 AM</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 mt-4 reservation-btn-container">
+                        <button class="w-full py-5 bg-[#2C1810] text-white rounded-2xl font-semibold flex items-center justify-center gap-3 hover:bg-[#C68B59] transition-all duration-500 hover:-translate-y-1 group reserve-main-btn">
+                            Reserve Table
+                            <iconify-icon icon="solar:calendar-date-linear" class="text-xl group-hover:translate-x-1 transition-transform" stroke-width="1.5"></iconify-icon>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community CTA -->
+    <section class="py-24 px-6 md:px-12">
+        <div class="bg-[#C68B59] rounded-[4rem] p-12 md:p-24 text-center text-white relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-semibold tracking-tight mb-8">Join the Sugar Rush Community.</h2>
+                <p class="text-lg opacity-90 mb-12">Sign up for exclusive offers and seasonal previews delivered to your inbox.</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <input type="email" placeholder="Your email address" class="px-8 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/60 outline-none focus:bg-white/20 transition-all w-full md:w-80">
+                    <button class="px-8 py-4 bg-white text-[#C68B59] rounded-full font-semibold hover:bg-[#2C1810] hover:text-white transition-all">Join Now</button>
+                </div>
+            </div>
+            <div class="absolute bottom-[-5%] left-[-5%] opacity-10 rotate-12">
+                <iconify-icon icon="solar:tea-cup-linear" class="text-[20rem]" stroke-width="1.5"></iconify-icon>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-24 pb-12 px-6 md:px-12 border-t border-black/5">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+            <div class="space-y-6">
+                <a href="#" class="text-xl font-semibold tracking-tighter uppercase">SUGAR RUSH CAFE</a>
+                <p class="text-sm text-[#2C1810]/60 leading-relaxed">Making your daily ritual extraordinary. Sustainably sourced, roasted with love.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest opacity-50">Quick Links</h4>
+                <ul class="space-y-4 text-sm text-[#2C1810]/60">
+                    <li><a href="#" class="hover:text-[#C68B59]">Our Story</a></li>
+                    <li><a href="#" class="hover:text-[#C68B59]">Coffee Menu</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest opacity-50">Hours</h4>
+                <ul class="space-y-4 text-sm text-[#2C1810]/60">
+                    <li>Mon - Fri: 7am - 8pm</li>
+                    <li>Sat - Sun: 8am - 10pm</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest opacity-50">Newsletter</h4>
+                <div class="flex gap-2">
+                    <input type="text" class="bg-[#2C1810]/5 px-4 py-2 rounded-lg text-sm outline-none w-full">
+                    <button class="bg-[#2C1810] text-white px-4 rounded-lg flex items-center justify-center">
+                        <iconify-icon icon="solar:send-linear" stroke-width="1.5"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-black/5 text-xs text-[#2C1810]/40 uppercase tracking-widest">
+            <p>&copy; 2024 Sugar Rush Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+        tl.from(".logo-text", { y: -20, opacity: 0, duration: 1 })
+          .from(".nav-links a", { y: -20, opacity: 0, stagger: 0.1, duration: 0.8 }, "-=0.5")
+          .from(".hero-content h1", { x: -50, opacity: 0, duration: 1.2 }, "-=0.5")
+          .from(".hero-content p", { x: -30, opacity: 0, duration: 1 }, "-=0.8")
+          .from(".hero-content button", { y: 20, opacity: 0, stagger: 0.2, duration: 0.8 }, "-=0.6")
+          .from(".hero-image-container", { scale: 0.9, opacity: 0, duration: 1.5 }, "-=1.2")
+          .from(".floating-card", { y: 40, opacity: 0, duration: 1 }, "-=0.5");
+
+        // Reservation Section Animations
+        const reservationTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#reservation",
+                start: "top 75%",
+                toggleActions: "play none none none"
+            }
+        });
+
+        reservationTl.from(".reservation-container", { opacity: 0, y: 50, duration: 1, ease: "power3.out" })
+        .from(".reservation-header", { opacity: 0, y: 30, duration: 0.8 }, "-=0.6")
+        .from(".reservation-field", { opacity: 0, y: 20, stagger: 0.1, duration: 0.6 }, "-=0.6")
+        .from(".reservation-btn-container", { opacity: 0, y: 20, duration: 0.6 }, "-=0.4");
+
+        // Floating Effect for Hero Image
+        gsap.to(".hero-image-container", {
+            y: -20,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+
+        // Drinks Cards Stagger
+        gsap.from(".drink-card", {
+            scrollTrigger: {
+                trigger: ".drink-card",
+                start: "top 85%"
+            },
+            y: 60,
+            opacity: 0,
+            stagger: 0.2,
+            duration: 1.2
+        });
+    </script>
+</body>
+</html>
